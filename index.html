@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR" translate="no" class="notranslate">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="google" content="notranslate" />
+    <title>Brilho Intenso</title>
+    
+    <!-- Preconnect a domínios críticos -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://i.ibb.co">
+    <link rel="dns-prefetch" href="https://cdn.tailwindcss.com">
+
+    <!-- Preload removido a pedido do usuário para favorecer visibilidade dos efeitos de animação -->
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+              serif: ['Playfair Display', 'serif'],
+            },
+            colors: {
+              cream: '#FFFBF5',
+              'cream-dark': '#F5F0E6',
+              terracotta: '#A67C52',
+              charcoal: '#1A1A1A',
+            }
+          }
+        }
+      }
+    </script>
+    
+    <style>
+      /* Critical CSS: Estilos essenciais para evitar FOUC e melhorar FCP */
+      :root {
+        --cream: #FFFBF5;
+        --charcoal: #1A1A1A;
+      }
+      html { 
+        scroll-behavior: smooth; 
+        background-color: var(--cream);
+      }
+      body { 
+        margin: 0; 
+        font-family: 'Inter', sans-serif;
+        text-rendering: optimizeLegibility;
+        -webkit-font-smoothing: antialiased;
+      }
+      /* Prevenir layout shift nas fontes */
+      * { font-display: swap; }
+      
+      /* Placeholder para o Hero Grid antes do carregamento do React */
+      .hero-skeleton {
+        min-height: 100vh;
+        background-color: var(--cream);
+      }
+      
+      /* Otimização de Imagens: Aspect-ratio fixo para evitar CLS */
+      img {
+        content-visibility: auto;
+        max-width: 100%;
+        height: auto;
+      }
+      .grid-image-container { aspect-ratio: 3/4; }
+      @media (min-width: 1024px) {
+        .grid-image-container { aspect-ratio: 3/5; }
+      }
+    </style>
+
+    <script type="importmap">
+{
+  "imports": {
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "react": "https://esm.sh/react@^19.2.3",
+    "vite": "https://esm.sh/vite@^7.3.1",
+    "@vitejs/plugin-react": "https://esm.sh/@vitejs/plugin-react@^5.1.2"
+  }
+}
+</script>
+  <link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <div id="root" class="hero-skeleton"></div>
+    <!-- Script principal com defer para não bloquear a renderização -->
+    <script type="module" src="index.tsx" defer></script>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
